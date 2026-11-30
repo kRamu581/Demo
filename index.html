@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f3f0">
+    <meta name="description" content="Campus Connect — your LAUTECH student dashboard.">
+    <title>Dashboard | Campus Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-shell" id="app-shell">
+        <button class="drawer-scrim" id="drawer-scrim" aria-label="Close navigation"></button>
+
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="brand-row">
+                <a class="brand" href="#" data-view="dashboard" aria-label="Campus Connect dashboard">
+                    <span class="brand-symbol"><img src="assets/campus-connect-mark.svg" alt=""></span>
+                    <span class="brand-name"><strong>Campus</strong><strong>Connect</strong></span>
+                </a>
+                <button class="collapse-button" id="sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar">
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+            </div>
+            <div class="school-label">LAUTECH · STUDENT PORTAL</div>
+
+            <nav class="side-nav" aria-label="Student services">
+                <button class="nav-item active" data-view="dashboard" aria-current="page"><i data-lucide="house"></i><span>Dashboard</span></button>
+                <button class="nav-item" data-view="announcements"><i data-lucide="megaphone"></i><span>Announcements</span><span class="nav-badge">2</span></button>
+                <button class="nav-item" data-view="courses"><i data-lucide="book-open"></i><span>Courses</span></button>
+                <button class="nav-item" data-view="exams"><i data-lucide="clipboard-list"></i><span>Exams &amp; Results</span></button>
+                <button class="nav-item" data-view="attendance"><i data-lucide="calendar-check-2"></i><span>Attendance</span><span class="nav-badge">2</span></button>
+                <button class="nav-item" data-view="payments"><i data-lucide="credit-card"></i><span>Payments</span></button>
+            </nav>
+
+            <div class="sidebar-lower">
+                <div class="side-divider"></div>
+                <nav class="side-nav" aria-label="Personal">
+                    <button class="nav-item" data-view="saved"><i data-lucide="bookmark"></i><span>Saved</span></button>
+                    <button class="nav-item" data-action="support"><i data-lucide="headset"></i><span>Help &amp; Support</span></button>
+                    <button class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+                    <button class="nav-item logout-link" data-action="logout"><i data-lucide="log-out"></i><span>Logout</span></button>
+                </nav>
+                <div class="sidebar-foot">LAUTECH · CAMPUS CONNECT</div>
+            </div>
+        </aside>
+
+        <div class="main-shell">
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-tools">
+                    <label class="global-search">
+                        <i data-lucide="search"></i>
+                        <input id="site-search" type="search" placeholder="Search anything..." autocomplete="off" aria-label="Search dashboard">
+                        <kbd>⌘ K</kbd>
+                    </label>
+                    <div class="menu-anchor">
+                        <button class="tool-button notification-button" id="notification-toggle" aria-label="Notifications, 3 unread" aria-expanded="false">
+                            <i data-lucide="bell"></i><span class="unread-dot">3</span>
+                        </button>
+                        <div class="dropdown notification-dropdown" id="notification-dropdown" hidden>
+                            <div class="dropdown-title"><strong>Notifications</strong><button class="text-action" data-action="mark-read">Mark all read</button></div>
+                            <div class="dropdown-item"><span class="dropdown-icon green-icon"><i data-lucide="calendar-days"></i></span><span><strong>Quiz week is coming up</strong><small>Check your upcoming assessments.</small><time>Today · 9:15 AM</time></span></div>
+                            <div class="dropdown-item"><span class="dropdown-icon teal-icon"><i data-lucide="megaphone"></i></span><span><strong>New campus announcement</strong><small>Registration for the ML workshop is open.</small><time>Yesterday · 3:40 PM</time></span></div>
+                            <div class="dropdown-item"><span class="dropdown-icon green-icon"><i data-lucide="book-open-check"></i></span><span><strong>Course material updated</strong><small>Compiler Design · Unit 4 notes</small><time>Monday · 11:20 AM</time></span></div>
+                        </div>
+                    </div>
+                    <div class="menu-anchor profile-anchor">
+                        <button class="profile-button" id="profile-toggle" aria-expanded="false">
+                            <img class="profile-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="">
+                            <span class="profile-copy"><strong>Manthan Kumar</strong><small>manthan@university.edu</small></span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="dropdown profile-dropdown" id="profile-dropdown" hidden>
+                            <div class="profile-dropdown-head">
+                                <img class="profile-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="">
+                                <span><strong>Manthan Kumar</strong><small>Computer Science · 400 Level</small></span>
+                            </div>
+                            <button data-view="settings"><i data-lucide="user-round"></i>Student profile</button>
+                            <button data-action="logout"><i data-lucide="log-out"></i>Log out</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="workspace" id="workspace">
+                <section class="center-column" id="center-content" aria-live="polite"></section>
+
+                <aside class="right-column" aria-label="Student widgets">
+                    <section class="widget-card schedule-card">
+                        <div class="widget-heading"><h2>Today’s Schedule</h2><button class="subtle-icon" aria-label="View full schedule" data-action="schedule"><i data-lucide="arrow-up-right"></i></button></div>
+                        <div class="schedule-list">
+                            <article class="schedule-item searchable-item" data-search="Symbol Tables Compiler Design 9:00 AM 11:00 AM">
+                                <span class="schedule-icon"><i data-lucide="laptop-minimal"></i></span>
+                                <div class="schedule-copy"><strong>Symbol Tables</strong><p><b>9:00 AM – 11:00 AM</b><span>Compiler Design</span></p></div>
+                            </article>
+                            <article class="schedule-item searchable-item" data-search="Congestion Control Computer Networks 12:00 PM 1:00 PM">
+                                <span class="schedule-icon"><i data-lucide="network"></i></span>
+                                <div class="schedule-copy"><strong>Congestion Control</strong><p><b>12:00 PM – 1:00 PM</b><span>Computer Networks</span></p></div>
+                            </article>
+                            <article class="schedule-item searchable-item" data-search="Reasoning Artificial Intelligence 2:00 PM 3:00 PM">
+                                <span class="schedule-icon"><i data-lucide="layers-2"></i></span>
+                                <div class="schedule-copy"><strong>Reasoning</strong><p><b>2:00 PM – 3:00 PM</b><span>Artificial Intelligence</span></p></div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="widget-card quizzes-card">
+                        <div class="widget-heading"><h2>Upcoming Quizzes</h2><span class="widget-count">2</span></div>
+                        <div class="quiz-list">
+                            <article class="quiz-item searchable-item" data-search="Unit 1 Quiz Artificial Intelligence 10:00 AM">
+                                <span class="quiz-icon"><i data-lucide="notebook-pen"></i></span>
+                                <div class="quiz-copy"><strong>Unit 1 Quiz</strong><p><b>10:00 AM – 10:30 AM</b><span>Artificial Intelligence</span></p></div>
+                            </article>
+                            <article class="quiz-item searchable-item" data-search="Deadlock Quiz Operating Systems 12:00 PM">
+                                <span class="quiz-icon"><i data-lucide="notebook-pen"></i></span>
+                                <div class="quiz-copy"><strong>Deadlock Quiz</strong><p><b>12:00 PM – 12:45 PM</b><span>Operating Systems</span></p></div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="widget-card calendar-card">
+                        <div class="calendar-heading">
+                            <h2 id="calendar-month">Academic calendar</h2>
+                            <div class="calendar-controls">
+                                <button class="subtle-icon" id="calendar-prev" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+                                <button class="subtle-icon" id="calendar-next" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid" aria-label="Monthly academic calendar"></div>
+                        <div class="calendar-legend"><span><i class="legend-today"></i>Today</span><span><i class="legend-event"></i>Academic event</span></div>
+                        <div class="deadline-list">
+                            <div class="deadline-row"><span class="deadline-dot"></span><span><strong>Course add / drop closes</strong><small>Dec 04 · 5:00 PM</small></span></div>
+                            <div class="deadline-row"><span class="deadline-dot deadline-dot-teal"></span><span><strong>Faculty seminar</strong><small>Dec 09 · 2:00 PM</small></span></div>
+                        </div>
+                    </section>
+                </aside>
+            </main>
+            <footer class="main-footer" aria-label="Campus Connect footer">
+                <div class="footer-inner">
+                    <a class="footer-brand" href="#" data-view="dashboard" aria-label="Campus Connect home">
+                        <img src="assets/campus-connect-mark.svg" alt="">
+                        <span><strong>Campus Connect</strong><small>LAUTECH University</small></span>
+                    </a>
+                    <nav class="footer-links" aria-label="Quick links">
+                        <a href="#about" data-action="footer-about">About</a>
+                        <a href="#privacy" data-action="footer-privacy">Privacy Policy</a>
+                        <a href="#terms" data-action="footer-terms">Terms &amp; Conditions</a>
+                        <a href="#support" data-action="support">Help &amp; Support</a>
+                    </nav>
+                    <div class="footer-social" aria-label="Social media">
+                        <a href="#facebook" data-action="footer-social" data-channel="Facebook" aria-label="Facebook"><i data-lucide="users-round"></i></a>
+                        <a href="#instagram" data-action="footer-social" data-channel="Instagram" aria-label="Instagram"><i data-lucide="camera"></i></a>
+                        <a href="#linkedin" data-action="footer-social" data-channel="LinkedIn" aria-label="LinkedIn"><i data-lucide="briefcase-business"></i></a>
+                        <a href="#youtube" data-action="footer-social" data-channel="YouTube" aria-label="YouTube"><i data-lucide="play"></i></a>
+                    </div>
+                    <div class="footer-bottom">
+                        <span>© 2026 Campus Connect. All rights reserved.</span>
+                        <span class="footer-accent">Learning together, moving forward.</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <dialog class="demo-dialog" id="demo-dialog">
+        <form method="dialog">
+            <span class="dialog-icon"><i data-lucide="info"></i></span>
+            <h2 id="dialog-title">Campus Connect</h2>
+            <p id="dialog-message">This is a student portal demonstration.</p>
+            <button class="button button-green" value="close">Got it</button>
+        </form>
+    </dialog>
+</body>
+</html>
