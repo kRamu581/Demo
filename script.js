@@ -20,7 +20,9 @@ const services = [
     { id: "account-access", name: "Account Access", category: "IT Support", icon: "user-round-check", description: "Resolve access issues with your university account." },
     { id: "password-reset", name: "Password Reset", category: "IT Support", icon: "key-round", description: "Get help resetting your student account password." },
     { id: "wifi-assistance", name: "Wi-Fi Assistance", category: "IT Support", icon: "wifi", description: "Troubleshoot wireless connectivity on campus." },
-    { id: "software-access", name: "Software Access", category: "IT Support", icon: "app-window", description: "Request access to university learning software." }
+    { id: "software-access", name: "Software Access", category: "IT Support", icon: "app-window", description: "Request access to university learning software." },
+    { id: "contact-student-support", name: "Contact Student Support", category: "Student Support", icon: "headset", description: "Ask the Student Affairs team for guidance with university services." },
+    { id: "raise-support-ticket", name: "Raise a Support Ticket", category: "Student Support", icon: "ticket-plus", description: "Report an issue that needs follow-up from the student support team.", kind: "ticket" }
 ];
 
 const tickets = [
@@ -52,7 +54,7 @@ const views = {
     tickets: { title: "My Tickets", render: renderTickets },
     knowledge: { title: "Knowledge Base", render: renderKnowledge },
     support: { title: "Help & Support", render: renderSupport },
-    profile: { title: "Account Settings", render: renderProfile }
+    profile: { title: "My Profile", render: renderProfile }
 };
 
 let activeCategory = "All services";
@@ -79,12 +81,12 @@ function refreshIcons() {
     if (window.lucide) window.lucide.createIcons();
 }
 
-function pageHeading(title, description, eyebrow = "STUDENT SERVICE PORTAL") {
+function pageHeading(title, description, eyebrow = "WESTBRIDGE STUDENT PORTAL") {
     return `<div class="page-heading"><div class="page-heading-copy"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${description}</p></div></div>`;
 }
 
-function sectionTitle(title, action = "") {
-    return `<div class="section-title"><h2>${title}</h2>${action}</div>`;
+function sectionTitle(title, action = "", id = "") {
+    return `<div class="section-title"><h2${id ? ` id="${id}"` : ""}>${title}</h2>${action}</div>`;
 }
 
 function serviceCard(service) {
@@ -112,7 +114,7 @@ function requestRow(request, compact = false) {
     return `<article class="request-row ${compact ? "request-row-compact" : ""}">
         <strong>${escapeHTML(request.number)}</strong>
         <div class="request-item"><strong>${escapeHTML(request.item)}</strong><small>${escapeHTML(request.description)}</small></div>
-        <div class="request-actions"><span class="request-date">${escapeHTML(request.submitted)}</span><button class="table-link" data-action="request-details" data-request="${escapeHTML(request.number)}">View details</button><span class="status-pill ${statusClass(request.status)}">${escapeHTML(request.status)}</span></div>
+        <div class="request-actions"><span class="request-date">${escapeHTML(request.submitted)}</span><button class="table-link" data-action="request-details" data-request="${escapeHTML(request.number)}">View Details</button><span class="status-pill ${statusClass(request.status)}">${escapeHTML(request.status)}</span></div>
     </article>`;
 }
 
@@ -129,8 +131,6 @@ function helpCard() {
 
 function renderHome() {
     const openTickets = tickets.filter(ticket => ticket.status !== "Resolved");
-    const pendingRequests = requests.filter(request => request.status === "Pending" || request.status === "In Progress");
-    const resolvedRequests = requests.filter(request => request.status === "Completed").length;
     const quickServices = [
         serviceById("course-registration"),
         serviceById("academic-documents"),
@@ -140,42 +140,26 @@ function renderHome() {
         { ...serviceById("account-access"), name: "IT Support", icon: "headset", description: "Get help with your student account, Wi-Fi, or university software." }
     ];
 
-    return `${pageHeading(`Welcome back, ${escapeHTML(student.name.split(" ")[0])}`, "Your university services, all in one place.", "CAMPUS CONNECT · STUDENT SERVICES")}
-        <section class="panel student-overview" aria-label="Student overview">
-            <div class="overview-item"><span>Student Name</span><strong>${escapeHTML(student.name)}</strong></div>
-            <div class="overview-item"><span>Student ID</span><strong>${escapeHTML(student.id)}</strong></div>
-            <div class="overview-item"><span>Programme</span><strong>${escapeHTML(student.program)}</strong></div>
-            <div class="overview-item"><span>Academic Year</span><strong>${escapeHTML(student.year)}</strong></div>
-        </section>
-        <section class="stats-grid" aria-label="Request summary">
-            <article class="stat-card"><span class="stat-icon">${icon("ticket")}</span><div class="stat-copy"><strong>${openTickets.length}</strong><span>Open Tickets</span></div></article>
-            <article class="stat-card"><span class="stat-icon pending">${icon("clock-3")}</span><div class="stat-copy"><strong>${pendingRequests.length}</strong><span>Pending Requests</span></div></article>
-            <article class="stat-card"><span class="stat-icon resolved">${icon("circle-check")}</span><div class="stat-copy"><strong>${resolvedRequests}</strong><span>Resolved Requests</span></div></article>
-        </section>
-        <div class="content-grid">
-            <div class="content-main">
-                <section class="panel" aria-labelledby="quick-services-title">
-                    ${sectionTitle("Frequently used services", `<button class="text-link" data-view="catalog">View all catalog ${icon("arrow-right")}</button>`)}
-                    ${serviceGrid(quickServices, "home-service-grid")}
-                </section>
-                <section class="panel" aria-labelledby="recent-requests-title">
-                    ${sectionTitle("Recent Requests", `<button class="text-link" data-view="requests">View all ${icon("arrow-right")}</button>`)}
-                    <div class="request-list">${requests.slice(0, 3).map(request => requestRow(request, true)).join("")}</div>
-                </section>
-            </div>
-            <aside class="content-aside" aria-label="Ticket and support information">
-                <section class="panel" aria-labelledby="open-tickets-title">
-                    ${sectionTitle("My Open Tickets", `<button class="text-link" data-view="tickets">View all tickets ${icon("arrow-right")}</button>`)}
-                    <div class="ticket-list">${openTickets.slice(0, 3).map(ticket => ticketRow(ticket, true)).join("")}</div>
-                    <p class="table-note">Sample ticket information for demonstration only.</p>
-                </section>
-                ${helpCard()}
-            </aside>
-        </div>`;
+    return `${pageHeading(`Welcome back, ${escapeHTML(student.name.split(" ")[0])}`, "Your university services, all in one place.", "WESTBRIDGE UNIVERSITY · STUDENT SERVICES")}
+        <div class="home-priority-grid">
+            <section class="panel home-open-tickets" aria-labelledby="open-tickets-title">
+                ${sectionTitle("My Open Tickets", `<button class="text-link" data-view="tickets">View All Tickets ${icon("arrow-right")}</button>`, "open-tickets-title")}
+                <div class="ticket-list">${openTickets.length ? openTickets.slice(0, 3).map(ticket => ticketRow(ticket, true)).join("") : `<div class="empty-state">There are no open tickets right now.</div>`}</div>
+                <p class="table-note">Sample ticket information for demonstration only.</p>
+            </section>
+            <section class="panel home-requests" aria-labelledby="recent-requests-title">
+                ${sectionTitle("Recent Requests", `<button class="text-link" data-view="requests">View All Requests ${icon("arrow-right")}</button>`, "recent-requests-title")}
+                <div class="request-list">${requests.length ? requests.slice(0, 3).map(request => requestRow(request, true)).join("") : `<div class="empty-state">You haven’t submitted any requests yet.</div>`}</div>
+            </section>
+        </div>
+        <section class="panel home-services" aria-labelledby="quick-services-title">
+            ${sectionTitle("Frequently used services", `<button class="text-link" data-view="catalog">View All Catalog ${icon("arrow-right")}</button>`, "quick-services-title")}
+            ${serviceGrid(quickServices, "home-service-grid")}
+        </section>`;
 }
 
 function renderCatalog() {
-    const categories = ["All services", "Academic Services", "Campus Services", "Finance Services", "IT Support"];
+    const categories = ["All services", "Academic Services", "Campus Services", "Finance Services", "IT Support", "Student Support"];
     return `${pageHeading("Service Catalog", "Browse university services and submit a request to the right team.")}
         <section class="panel catalog-page-grid" aria-label="University service catalog">
             <div class="catalog-toolbar">
@@ -207,7 +191,7 @@ function renderTickets() {
             <div class="ticket-list">${activeTickets.length ? activeTickets.map(ticket => ticketRow(ticket)).join("") : `<div class="empty-state">There are no open tickets right now.</div>`}</div>
         </section>
         <section class="panel">
-            ${sectionTitle("Resolved Tickets")}
+            ${sectionTitle("Closed Tickets")}
             <div class="ticket-list">${tickets.filter(ticket => ticket.status === "Resolved").map(ticket => ticketRow(ticket)).join("") || `<div class="empty-state">No resolved tickets to show.</div>`}</div>
             <p class="table-note">Ticket data shown here is sample content for this frontend demonstration.</p>
         </section>`;
@@ -231,25 +215,17 @@ function renderKnowledge() {
 
 function renderSupport() {
     const options = [
-        ["Contact Student Support", "Message the Student Affairs support desk for guidance.", "mail", "contact-support"],
         ["Frequently Asked Questions", "Find quick answers about common student services.", "messages-square", "knowledge"],
-        ["Knowledge Base", "Browse step-by-step help articles and service guidance.", "book-open-text", "knowledge"],
-        ["Raise a Support Ticket", "Tell the support team about an issue that needs follow-up.", "ticket-plus", "raise-ticket"]
+        ["Knowledge Base", "Browse step-by-step help articles and service guidance.", "book-open-text", "knowledge"]
     ];
-    return `${pageHeading("Help & Support", "Get guidance with university services or let us know when something needs attention.")}
+    return `${pageHeading("Help & Support", "Find answers to common questions and guidance on university services.")}
         <section class="support-grid">${options.map(([title, description, iconName, action]) => `<button class="support-option" ${action === "knowledge" ? `data-view="knowledge"` : `data-action="${action}"`}>
             <span class="service-icon">${icon(iconName)}</span><span class="support-option-copy"><strong>${title}</strong><small>${description}</small></span>${icon("arrow-up-right")}
-        </button>`).join("")}</section>
-        <section class="panel">
-            ${sectionTitle("Student Support")}
-            <p class="support-contact"><strong>Email</strong> <a href="mailto:support@lautech.edu.ng">support@lautech.edu.ng</a></p>
-            <p class="support-contact"><strong>Office</strong> Student Affairs, Main Administration Building</p>
-            <p class="table-note">Contact details are provided as sample information for this frontend demonstration.</p>
-        </section>`;
+        </button>`).join("")}</section>`;
 }
 
 function renderProfile() {
-    return `${pageHeading("Account Settings", "Review your student information. Changes are kept in this browser session only.")}
+    return `${pageHeading("My Profile", "Review your student information. Changes are kept in this browser session only.")}
         <section class="panel">
             ${sectionTitle("Student Profile")}
             <form class="profile-form" id="profile-form">
@@ -275,6 +251,7 @@ function render(view = "home") {
     });
     document.getElementById("sidebar-student-name").textContent = student.name;
     document.getElementById("mobile-student-avatar").textContent = initials(student.name);
+    document.getElementById("catalog-nav-count").textContent = services.length;
     document.getElementById("ticket-nav-count").textContent = tickets.filter(ticket => ticket.status !== "Resolved").length;
     closeDrawer();
     refreshIcons();
@@ -334,7 +311,7 @@ function handleAction(action, target) {
     switch (action) {
         case "request-service": {
             const service = serviceById(target.dataset.service);
-            if (service) openRequest(target.dataset.serviceName || service.name);
+            if (service) openRequest(target.dataset.serviceName || service.name, service.kind || "request");
             break;
         }
         case "service-details":

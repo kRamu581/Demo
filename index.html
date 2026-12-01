@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#002D2D">
-    <meta name="description" content="Campus Connect student service portal. Find university services and track your requests.">
-    <title>Student Service Portal | Campus Connect</title>
+    <meta name="description" content="Westbridge Student Portal student services demonstration. Sample branding only; no real affiliation with Westbridge University.">
+    <title>Westbridge Student Portal | Westbridge University</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,14 +17,14 @@
     <div class="app-shell" id="app-shell">
         <button class="drawer-scrim" id="drawer-scrim" aria-label="Close navigation"></button>
         <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-            <a class="brand" href="#" data-view="home" aria-label="Campus Connect home">
+            <a class="brand" href="#" data-view="home" aria-label="Westbridge University home">
                 <span class="brand-symbol"><img src="assets/campus-connect-mark.svg" alt=""></span>
-                <span class="brand-copy"><strong>Campus Connect</strong><small>STUDENT SERVICES</small></span>
+                <span class="brand-copy"><strong>Westbridge University</strong><small>STUDENT SERVICES</small></span>
             </a>
             <div class="sidebar-section-label">STUDENT PORTAL</div>
             <nav class="side-nav" aria-label="Student services">
                 <button class="nav-item active" data-view="home" aria-current="page"><i data-lucide="house"></i><span>Home</span></button>
-                <button class="nav-item" data-view="catalog"><i data-lucide="grid-2x2"></i><span>Service Catalog</span><span class="nav-badge">15</span></button>
+                <button class="nav-item" data-view="catalog"><i data-lucide="grid-2x2"></i><span>Service Catalog</span><span class="nav-badge" id="catalog-nav-count">17</span></button>
                 <button class="nav-item" data-view="requests"><i data-lucide="file-clock"></i><span>My Requests</span></button>
                 <button class="nav-item" data-view="tickets"><i data-lucide="ticket-check"></i><span>My Tickets</span><span class="nav-badge" id="ticket-nav-count">3</span></button>
                 <button class="nav-item" data-view="knowledge"><i data-lucide="book-open-text"></i><span>Knowledge Base</span></button>
@@ -32,7 +32,7 @@
             <div class="sidebar-bottom">
                 <div class="sidebar-divider"></div>
                 <button class="nav-item" data-view="support"><i data-lucide="headset"></i><span>Help &amp; Support</span></button>
-                <button class="nav-item" data-view="profile"><i data-lucide="circle-user-round"></i><span>Account Settings</span></button>
+                <button class="nav-item" data-view="profile"><i data-lucide="circle-user-round"></i><span>My Profile</span></button>
                 <div class="sidebar-user">
                     <span class="user-avatar" aria-hidden="true">MK</span>
                     <span class="sidebar-user-copy"><strong id="sidebar-student-name">Manthan Kumar</strong><small>Student account</small></span>
@@ -43,12 +43,12 @@
         <main class="main-shell">
             <div class="mobile-topbar">
                 <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
-                <span>Campus Connect</span>
+                <span>Westbridge Student Portal</span>
                 <span class="mobile-avatar" id="mobile-student-avatar">MK</span>
             </div>
             <div class="page-container">
                 <div id="page-content" aria-live="polite"></div>
-                <p class="demo-note"><i data-lucide="info"></i> Student portal demonstration · Sample data only · Not connected to ServiceNow</p>
+                <p class="demo-note"><i data-lucide="info"></i> Sample Westbridge University branding for demonstration only · Not affiliated with Westbridge University · Sample data only · Not connected to ServiceNow</p>
             </div>
         </main>
     </div>
@@ -79,7 +79,7 @@
     <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-dialog-title">
         <form method="dialog">
             <span class="dialog-icon"><i data-lucide="info"></i></span>
-            <h2 id="info-dialog-title">Campus Connect</h2>
+            <h2 id="info-dialog-title">Westbridge University</h2>
             <p id="info-dialog-message"></p>
             <button class="button button-primary" value="close">Close</button>
         </form>
